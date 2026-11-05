@@ -15,7 +15,7 @@
 **Semester:** Semester 1, 2025  
 **Project Type:** Group Assignment (Team of 2)  
 **Assignment:** Assignment 3 - Advanced Machine Learning in Games  
-**Grade Received:** [DI]  
+**Grade Received:** Distinction (DI)  
 **Status:** ✅ Completed and Graded
 
 ---

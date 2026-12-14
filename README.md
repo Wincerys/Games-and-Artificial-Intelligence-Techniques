@@ -277,11 +277,11 @@ Reward Shaping:
 **No Python installation required** - Pre-trained model included!
 
 1. **Open Unity project** (Unity 6000.0.37f1)
-2. **Open main game scene**
+2. **Open the scene** `Assets/Scenes/Space Invaders.unity`
 3. **Locate the ML-Agent GameObject** with `SpaceInvadersAgent` script
 4. **Configure Behavior Parameters**:
    - Set **Behavior Type** to "Inference Only"
-   - Drag pre-trained `.onnx` file to **Model** field
+   - Check that **Model** is `SpaceInvadersAgent-1000976` (the pre-trained model in `Assets/ML-Agents/`, already assigned)
    - Verify settings:
      - Vector Observation Space Size: **776**
      - Vector Action Space Type: **Discrete**
@@ -311,17 +311,17 @@ Reward Shaping:
 
 ### Prerequisites
 - Unity 6000.0.37f1 LTS
-- Python 3.8-3.10
+- Python 3.10 (required by ML-Agents 1.1.0)
 - pip package manager
 
 ### Python Environment Setup
 ```bash
 # Create virtual environment
-python -m venv ml-agents-env
+python3.10 -m venv ml-agents-env
 source ml-agents-env/bin/activate  # On Windows: ml-agents-env\Scripts\activate
 
 # Install ML-Agents
-pip install mlagents==1.0.0
+pip install mlagents==1.1.0
 pip install torch torchvision
 
 # Verify installation
@@ -329,33 +329,18 @@ mlagents-learn --help
 ```
 
 ### Unity Project Setup
-```bash
-# 1. Configure Physics Layers
-Edit → Project Settings → Tags and Layers
-Add layers:
-- Layer 6: Player
-- Layer 7: Invader
-- Layer 8: Laser
-- Layer 9: Missile
-- Layer 10: Bunker
-- Layer 11: Boundary
+Layers and the 2D collision matrix are already saved in `ProjectSettings/`, so there is nothing to configure. For reference:
 
-# 2. Configure Layer Collision Matrix
-Edit → Project Settings → Physics 2D
-Uncheck: Missile × Invader intersection
-
-# 3. Verify ML-Agents Components
-- SpaceInvadersAgent script on player
-- Behavior Parameters configured
-- Decision Requester present
-```
+- Layers: 8 Player, 9 Invader, 10 Laser, 11 Missile, 12 Boundary, 13 Bunker
+- Physics 2D collision matrix: Missile × Invader, Laser × Player and Laser × Missile are disabled, as are Player, Invader, Laser and Missile with their own layer
+- The player has the `SpaceInvadersAgent` script, Behavior Parameters and a Decision Requester
 
 ### Training the AI
 ```bash
 # Start training
-mlagents-learn config/trainer_config.yaml --run-id=space_invaders_v1
+mlagents-learn config/space_invaders_config.yaml --run-id=SpaceInvaders_v2
 
-# Monitor training
+# Monitor training (results/SpaceInvaders_v1 holds the original run's logs)
 tensorboard --logdir results/
 
 # Training will run for ~1,000,000 steps (8-12 hours)
@@ -364,10 +349,10 @@ tensorboard --logdir results/
 ### Exporting Trained Model
 ```bash
 # Models automatically saved in:
-results/space_invaders_v1/*.onnx
+results/<run-id>/SpaceInvadersAgent.onnx
 
-# Copy .onnx file to Unity project:
-Assets/ML-Agents/Trained Models/
+# Copy the .onnx file into the Unity project, then assign it as the Model:
+Assets/ML-Agents/
 ```
 
 ---

@@ -77,3 +77,15 @@ crashlytics-build.properties
 # End of https://www.toptal.com/developers/gitignore/api/unity
 
 /mlagents-env
+
+# ML-Agents: Python virtual environment
+/ml-agents-env/
+
+# ML-Agents training output. Checkpoints (*.pt) are ~8 MB each; the final
+# model the game uses is Assets/ML-Agents/SpaceInvadersAgent-1000976.onnx.
+# The run's config and TensorBoard logs in results/SpaceInvaders_v1 are kept.
+/results/
+
+# OS files
+.DS_Store
+Thumbs.db
